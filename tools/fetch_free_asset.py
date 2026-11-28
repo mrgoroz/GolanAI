@@ -17,7 +17,7 @@ Usage:
   python3 tools/fetch_free_asset.py search audio "calm piano" [--n 10] [--min-sec 30]
   python3 tools/fetch_free_asset.py get image <openverse-id> <project-dir> [--name bg.jpg]
   python3 tools/fetch_free_asset.py get audio <openverse-id> <project-dir> [--name music.mp3]
-  python3 tools/fetch_free_asset.py font "Rubik:wght@400;700" <project-dir> [--font "Suez One"]...
+  python3 tools/fetch_free_asset.py font "Rubik:wght@400;700" <project-dir> [--font "Suez One"]... [--web]
 """
 import argparse
 import json
@@ -33,6 +33,10 @@ ALLOWED = {"cc0", "pdm"}  # CC0 + Public Domain Mark. Nothing else, ever.
 UA = "free-asset-fetcher/1.0"
 # A desktop-browser UA makes Google Fonts css2 serve plain font-file URLs (woff) we can save as-is.
 FONT_UA = "Mozilla/5.0 (Windows NT 6.1) AppleWebKit/537.36 (KHTML, like Gecko) Safari/537.36"
+# --web: a modern UA gets woff2 split by unicode-range; the browser downloads only the subsets a
+# page uses. We keep only the subsets our Hebrew sites can need.
+FONT_UA_WEB = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36"
+WEB_SUBSETS = {"hebrew", "latin", "latin-ext"}
 
 
 def http_get(url, ua=UA):
@@ -114,29 +118,36 @@ def get(kind, oid, project, name=None):
     print(out)
 
 
-def font(families, project):
+def font(families, project, web=False):
     q = "&".join("family=" + urllib.parse.quote(f.replace(" ", "+"), safe="+:;@,") for f in families)
-    css = http_get(f"https://fonts.googleapis.com/css2?{q}&display=swap", ua=FONT_UA).decode()
+    ua = FONT_UA_WEB if web else FONT_UA
+    css = http_get(f"https://fonts.googleapis.com/css2?{q}&display=swap", ua=ua).decode()
     adir = assets_dir(project)
     fdir = os.path.join(adir, "fonts")
     os.makedirs(fdir, exist_ok=True)
-    blocks = re.findall(r"@font-face\s*{[^}]*}", css)
+    if web:
+        found = re.findall(r"/\*\s*([\w-]+)\s*\*/\s*(@font-face\s*{[^}]*})", css)
+        blocks = [b for sub, b in found if sub in WEB_SUBSETS]
+        subsets = [sub for sub, b in found if sub in WEB_SUBSETS]
+    else:
+        blocks = re.findall(r"@font-face\s*{[^}]*}", css)
+        subsets = [None] * len(blocks)
     if not blocks:
         sys.exit("Google Fonts returned no fonts - check the family name/weights.")
     out_css, seen = [], {}
-    for b in blocks:
+    for b, sub in zip(blocks, subsets):
         fam = re.search(r"font-family:\s*'([^']+)'", b).group(1)
         wt = re.search(r"font-weight:\s*(\d+)", b)
         st = re.search(r"font-style:\s*(\w+)", b)
         url = re.search(r"url\(([^)]+)\)", b).group(1)
         ext = os.path.splitext(urllib.parse.urlparse(url).path)[1] or ".ttf"
-        base = f"{safe_name(fam)}-{wt.group(1) if wt else '400'}{'-italic' if st and st.group(1) == 'italic' else ''}"
+        base = f"{safe_name(fam)}-{wt.group(1) if wt else '400'}{'-italic' if st and st.group(1) == 'italic' else ''}{'-' + sub if sub else ''}"
         # Same file can serve several unicode-range subsets; keep one file per URL.
         if url not in seen:
             n = sum(1 for v in seen.values() if v.startswith(base))
             fname = f"{base}{'-' + str(n) if n else ''}{ext}"
             with open(os.path.join(fdir, fname), "wb") as f:
-                f.write(http_get(url, ua=FONT_UA))
+                f.write(http_get(url, ua=ua))
             seen[url] = fname
             record(adir, {
                 "file": f"fonts/{fname}", "kind": "font", "license": "OFL-1.1",
@@ -170,13 +181,15 @@ def main():
     f.add_argument("family", help='e.g. "Rubik:wght@400;700"')
     f.add_argument("project")
     f.add_argument("--font", action="append", default=[], help="additional family")
+    f.add_argument("--web", action="store_true",
+                   help="for sites: woff2 split into hebrew/latin subsets (smaller, faster)")
     a = p.parse_args()
     if a.cmd == "search":
         search(a.kind, a.query, a.n, a.orientation, a.min_sec)
     elif a.cmd == "get":
         get(a.kind, a.id, a.project, a.name)
     else:
-        font([a.family] + a.font, a.project)
+        font([a.family] + a.font, a.project, a.web)
 
 
 if __name__ == "__main__":

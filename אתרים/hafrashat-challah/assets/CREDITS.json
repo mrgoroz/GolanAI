@@ -1,0 +1,83 @@
+[
+  {
+    "file": "fonts/Amatic-SC-700-hebrew.woff2",
+    "kind": "font",
+    "license": "OFL-1.1",
+    "title": "Amatic SC",
+    "source": "https://fonts.google.com/specimen/Amatic+SC",
+    "download_url": "https://fonts.gstatic.com/s/amaticsc/v28/TUZ3zwprpvBS1izr_vOMscGKfLUC7WQ.woff2",
+    "downloaded": "2026-11-28"
+  },
+  {
+    "file": "fonts/Amatic-SC-700-latin-ext.woff2",
+    "kind": "font",
+    "license": "OFL-1.1",
+    "title": "Amatic SC",
+    "source": "https://fonts.google.com/specimen/Amatic+SC",
+    "download_url": "https://fonts.gstatic.com/s/amaticsc/v28/TUZ3zwprpvBS1izr_vOMscGKcLUC7WQ.woff2",
+    "downloaded": "2026-11-28"
+  },
+  {
+    "file": "fonts/Amatic-SC-700-latin-1.woff2",
+    "kind": "font",
+    "license": "OFL-1.1",
+    "title": "Amatic SC",
+    "source": "https://fonts.google.com/specimen/Amatic+SC",
+    "download_url": "https://fonts.gstatic.com/s/amaticsc/v28/TUZ3zwprpvBS1izr_vOMscGKfrUC.woff2",
+    "downloaded": "2026-11-28"
+  },
+  {
+    "file": "fonts/Assistant-300-hebrew.woff2",
+    "kind": "font",
+    "license": "OFL-1.1",
+    "title": "Assistant",
+    "source": "https://fonts.google.com/specimen/Assistant",
+    "download_url": "https://fonts.gstatic.com/s/assistant/v24/2sDcZGJYnIjSi6H75xkzamW5O7w.woff2",
+    "downloaded": "2026-11-28"
+  },
+  {
+    "file": "fonts/Assistant-300-latin-ext.woff2",
+    "kind": "font",
+    "license": "OFL-1.1",
+    "title": "Assistant",
+    "source": "https://fonts.google.com/specimen/Assistant",
+    "download_url": "https://fonts.gstatic.com/s/assistant/v24/2sDcZGJYnIjSi6H75xkzZmW5O7w.woff2",
+    "downloaded": "2026-11-28"
+  },
+  {
+    "file": "fonts/Assistant-300-latin-1.woff2",
+    "kind": "font",
+    "license": "OFL-1.1",
+    "title": "Assistant",
+    "source": "https://fonts.google.com/specimen/Assistant",
+    "download_url": "https://fonts.gstatic.com/s/assistant/v24/2sDcZGJYnIjSi6H75xkzaGW5.woff2",
+    "downloaded": "2026-11-28"
+  },
+  {
+    "file": "fonts/Frank-Ruhl-Libre-300-hebrew.woff2",
+    "kind": "font",
+    "license": "OFL-1.1",
+    "title": "Frank Ruhl Libre",
+    "source": "https://fonts.google.com/specimen/Frank+Ruhl+Libre",
+    "download_url": "https://fonts.gstatic.com/s/frankruhllibre/v23/j8_w6_fAw7jrcalD7oKYNX0QfAnPW7Ll4ajn.woff2",
+    "downloaded": "2026-11-28"
+  },
+  {
+    "file": "fonts/Frank-Ruhl-Libre-300-latin-ext.woff2",
+    "kind": "font",
+    "license": "OFL-1.1",
+    "title": "Frank Ruhl Libre",
+    "source": "https://fonts.google.com/specimen/Frank+Ruhl+Libre",
+    "download_url": "https://fonts.gstatic.com/s/frankruhllibre/v23/j8_w6_fAw7jrcalD7oKYNX0QfAnPW77l4ajn.woff2",
+    "downloaded": "2026-11-28"
+  },
+  {
+    "file": "fonts/Frank-Ruhl-Libre-300-latin-1.woff2",
+    "kind": "font",
+    "license": "OFL-1.1",
+    "title": "Frank Ruhl Libre",
+    "source": "https://fonts.google.com/specimen/Frank+Ruhl+Libre",
+    "download_url": "https://fonts.gstatic.com/s/frankruhllibre/v23/j8_w6_fAw7jrcalD7oKYNX0QfAnPW7Dl4Q.woff2",
+    "downloaded": "2026-11-28"
+  }
+]

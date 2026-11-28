@@ -6,11 +6,9 @@
 <title>הילה & בנימין — מתחתנים · 10.06.2027</title>
 <meta name="description" content="הילה ובנימין מתחתנים! יום חמישי, 10.06.2027, אחוזת הדקלים, קיסריה. אשרו הגעה באתר.">
 <meta name="theme-color" content="#0b1a16">
-<script>window.SITE = { whatsapp: '972521112233' };</script>
+<script>window.SITE = { whatsapp: '972584119010' };</script>
 <script src="assets/a11y.js"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bellefair&family=Assistant:wght@200;300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/fonts.css">
 <style>
 :root{
   --bg:#0b1a16; --bg2:#10241d; --bg3:#163128;
@@ -290,7 +288,7 @@ footer .mono i{width:1px;height:46px;background:var(--g2)}
 </div>
 
 <button id="music-btn" aria-label="הפעלת מוזיקה" aria-pressed="false" inert><span class="bars"><i></i><i></i><i></i><i></i></span></button>
-<audio id="music" src="assets/music.m4a" loop preload="auto"></audio>
+<audio id="music" src="assets/music.m4a" loop preload="none"></audio>
 
 <main inert>
   <!-- hero -->
@@ -368,6 +366,20 @@ footer .mono i{width:1px;height:46px;background:var(--g2)}
         <div class="tl-item reveal"><div class="what">ארוחת ערב<small>שף ותפריט חגיגי</small></div><span class="dot"></span><div class="time gold-text">21:15</div></div>
         <div class="tl-item reveal"><div class="what">רוקדים עד הבוקר<small>DJ ורחבה פתוחה</small></div><span class="dot"></span><div class="time gold-text">22:00</div></div>
       </div>
+    </div>
+  </section>
+
+  <!-- gift -->
+  <section id="gift">
+    <div class="container" style="max-width:760px;margin-inline:auto;text-align:center">
+      <div class="sec-title reveal" style="margin-bottom:10px"><div class="eyebrow">מתנה</div><h2 class="gold-text">מתנה לזוג</h2><div class="rule"></div></div>
+      <p class="reveal">רוצים לפנק את הילה ובנימין? אפשר להעביר מתנה בקלות ב-Bit או ב-PayBox.</p>
+      <div class="gift-grid reveal">
+          <a class="gift gift-bit" data-gift="bit" target="_blank" rel="noopener"><span class="gift-name">bit</span><span class="gift-sub">העברה למספר <b data-gift-phone>058-4119010</b></span><span class="gift-go" aria-hidden="true">שליחה ב-Bit ←</span></a>
+          <a class="gift gift-paybox" data-gift="paybox" target="_blank" rel="noopener"><span class="gift-name">PayBox</span><span class="gift-sub">העברה למספר <b data-gift-phone>058-4119010</b></span><span class="gift-go" aria-hidden="true">שליחה ב-PayBox ←</span></a>
+        </div>
+      <button type="button" class="btn btn-ghost reveal" data-gift-copy>העתקת מספר הטלפון</button>
+      <p class="gift-status" role="status" aria-live="polite"></p>
     </div>
   </section>
 
@@ -580,5 +592,7 @@ function confetti(){
   })();
 }
 </script>
+<script src="assets/gift.js" defer></script>
+<script src="assets/contact-fab.js" defer></script>
 </body>
 </html>

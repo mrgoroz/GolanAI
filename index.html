@@ -7,9 +7,7 @@
 <meta name="format-detection" content="telephone=no">
 <title>GolanAI — הזמנות דיגיטליות מרהיבות לאירועים</title>
 <meta name="description" content="הזמנות דיגיטליות לחתונה, בר/בת מצווה, ברית ואירועים: סרטוני הזמנה ואתרי גלילה מרהיבים.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800;900&family=Secular+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/fonts.css">
 <style>
 :root{
   --bg:#07040f;
@@ -223,7 +221,7 @@ h2.title{font-family:'Secular One';font-size:clamp(2.2rem,5.5vw,4.4rem);line-hei
 
 /* ===== Events Cards ===== */
 .events-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:60px}
-.ev{position:relative;border-radius:var(--radius);padding:2px;background:var(--line);transform-style:preserve-3d;transition:transform .2s ease-out;min-height:380px}
+.ev{display:block;position:relative;border-radius:var(--radius);padding:2px;background:var(--line);transform-style:preserve-3d;transition:transform .2s ease-out;min-height:380px}
 .ev::before{content:'';position:absolute;inset:0;border-radius:inherit;background:conic-gradient(from var(--a,0deg),var(--pink),var(--cyan),var(--lime),var(--violet),var(--pink));opacity:0;transition:opacity .4s;animation:rot 4s linear infinite}
 .ev:hover::before{opacity:1}
 @property --a{syntax:'<angle>';initial-value:0deg;inherits:false}
@@ -324,12 +322,24 @@ h2.title{font-family:'Secular One';font-size:clamp(2.2rem,5.5vw,4.4rem);line-hei
 
 /* ===== About ===== */
 .about{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center}
-.avatar-wrap{position:relative;aspect-ratio:1;max-width:440px;margin:auto;width:100%}
-.avatar-ring{position:absolute;inset:0;border-radius:50%;background:conic-gradient(var(--pink),var(--cyan),var(--lime),var(--violet),var(--pink));animation:spin 8s linear infinite;filter:blur(2px)}
-.avatar{position:absolute;inset:8px;border-radius:50%;background:radial-gradient(circle at 50% 35%,#2c1a52,#0b0716);display:grid;place-items:center;overflow:hidden}
-.avatar .code{font-family:monospace;font-size:.75rem;color:rgba(0,229,255,.35);position:absolute;inset:0;padding:30px;line-height:1.5;direction:ltr;text-align:left;white-space:pre;animation:codeUp 14s linear infinite}
-@keyframes codeUp{to{transform:translateY(-50%)}}
-.avatar .me{font-size:8rem;position:relative;z-index:1;filter:drop-shadow(0 20px 40px rgba(255,46,147,.5));animation:bob 4s ease-in-out infinite}
+/* Instagram-story style photo */
+.story{display:flex;flex-direction:column;align-items:center;gap:22px;margin:auto;width:100%;max-width:420px}
+.story-avatar{position:relative;display:block;width:100%;aspect-ratio:1;border-radius:50%}
+.story-avatar::before{content:'';position:absolute;inset:-28px;border-radius:50%;background:radial-gradient(circle,rgba(214,41,118,.45),transparent 68%);filter:blur(20px);animation:storyGlow 3s ease-in-out infinite;pointer-events:none}
+.story-ring{position:absolute;inset:0;border-radius:50%;
+  background:conic-gradient(from var(--a,0deg),#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5,#962fbf,#d62976,#fa7e1e,#feda75);
+  animation:rot 3.5s linear infinite}
+.story-dash{position:absolute;inset:-14px;border-radius:50%;border:2px dashed rgba(250,126,30,.55);animation:spin 22s linear infinite reverse;pointer-events:none}
+.story-photo{position:absolute;inset:9px;border-radius:50%;padding:7px;background:var(--bg)}
+.story-photo img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.story-avatar:hover .story-photo img{transform:scale(1.05)}
+.story-avatar:hover .story-ring{animation-duration:1.2s}
+@keyframes storyGlow{50%{opacity:.5;transform:scale(.94)}}
+.story-handle{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:10px 22px;border-radius:100px;font-weight:700;direction:ltr;
+  background:linear-gradient(120deg,#fa7e1e,#d62976 50%,#962fbf);box-shadow:0 12px 34px -12px #d62976;transition:transform .3s}
+.story-handle:hover{transform:translateY(-3px)}
+.story-handle svg{width:22px;height:22px;fill:#fff}
+@media (max-width:600px){.story{max-width:290px}.story-dash{inset:-10px}}
 .skill-tags{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0}
 .skill-tags span{padding:9px 18px;border-radius:100px;border:1px solid var(--line);background:var(--card);font-weight:500;transition:.3s}
 .skill-tags span:hover{background:var(--grad);border-color:transparent;transform:translateY(-4px)}
@@ -338,8 +348,8 @@ h2.title{font-family:'Secular One';font-size:clamp(2.2rem,5.5vw,4.4rem);line-hei
 @media (max-width:900px){.about{grid-template-columns:1fr;gap:50px;text-align:center}.skill-tags{justify-content:center}}
 
 /* ===== Contact ===== */
-.contact{display:grid;grid-template-columns:1fr 1.2fr;gap:40px;margin-top:60px}
-.methods{display:flex;flex-direction:column;gap:16px}
+.contact{margin:60px auto 0;max-width:980px}
+.methods{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .method{display:flex;align-items:center;gap:18px;padding:22px 24px;border-radius:22px;border:1px solid var(--line);background:var(--card);transition:.4s;position:relative;overflow:hidden}
 .method::before{content:'';position:absolute;inset:0;background:var(--mc);opacity:0;transition:.4s;z-index:-1}
 .method{isolation:isolate}
@@ -348,41 +358,33 @@ h2.title{font-family:'Secular One';font-size:clamp(2.2rem,5.5vw,4.4rem);line-hei
 .method .mi{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:var(--mc);flex-shrink:0;box-shadow:0 10px 30px -8px var(--mc)}
 .method .mi svg{width:26px;height:26px;fill:#fff}
 .method small{color:var(--muted);display:block;font-size:.85rem}
-.method strong{font-size:1.15rem;direction:ltr;unicode-bidi:plaintext}
-.form{padding:40px;border-radius:var(--radius);border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));backdrop-filter:blur(10px);position:relative}
-.form::before{content:'';position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:var(--grad);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.6;pointer-events:none}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.field{position:relative;margin-bottom:18px}
-.field input,.field select,.field textarea{width:100%;padding:22px 18px 10px;border-radius:16px;border:1px solid var(--line);background:rgba(0,0,0,.25);color:#fff;font-family:inherit;font-size:1rem;outline:none;transition:.3s;appearance:none}
-.field textarea{min-height:130px;resize:vertical}
-.field select option{background:var(--bg2)}
-.field label{position:absolute;right:18px;left:18px;top:16px;color:var(--muted);pointer-events:none;transition:.25s;font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.field select{padding-left:44px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23a59fc4'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:left 14px center;background-size:22px}
-.field input[type=date]{min-height:58px;color-scheme:dark;text-align:right}
-.field input[type=date]+label{top:6px;font-size:.75rem;color:var(--cyan)}
-.field input[aria-invalid=true]{border-color:#ff6b86}
-.err{color:#ff8fa3;font-size:.9rem;margin-top:6px}
-.err:empty{display:none}
-.chips{border:0;min-width:0}
-.chips legend{color:var(--muted);font-size:.95rem;margin-bottom:10px;float:right;width:100%}
-.chips input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
-.chips input:focus-visible+label{outline:3px solid #ffbf47;outline-offset:3px}
-.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--pink);box-shadow:0 0 0 4px rgba(255,46,147,.15);background:rgba(0,0,0,.4)}
-.field input:focus+label,.field input:not(:placeholder-shown)+label,.field textarea:focus+label,.field textarea:not(:placeholder-shown)+label,.field select+label{top:6px;font-size:.75rem;color:var(--cyan)}
-.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
-.chips label{padding:11px 16px;min-height:44px;display:inline-flex;align-items:center;border-radius:100px;border:1px solid var(--line);cursor:pointer;transition:.3s;font-size:.95rem}
-.chips input:checked+label{background:var(--grad);border-color:transparent;box-shadow:0 8px 24px -8px var(--pink)}
-.form .btn{width:100%;justify-content:center;padding:18px;font-size:1.1rem}
-.form-note{color:var(--muted);font-size:.85rem;text-align:center;margin-top:12px}
-.success{position:absolute;inset:0;border-radius:inherit;background:rgba(10,6,22,.96);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .5s,visibility .5s}
-.success.show{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .5s}
-.success h3:focus{outline:none}
-.success .check{width:90px;height:90px;border-radius:50%;background:var(--grad);display:grid;place-items:center;font-size:2.6rem;margin-bottom:20px;transform:scale(0);transition:.6s cubic-bezier(.3,1.6,.5,1) .2s}
-.success.show .check{transform:scale(1)}
-.success h3{font-family:'Secular One';font-size:2rem}
-@media (max-width:900px){.contact{grid-template-columns:1fr}.row{grid-template-columns:1fr;gap:0}.form{padding:26px}}
-@media (max-width:420px){.form{padding:20px 16px}.method{padding:16px;gap:14px}.method .mi{width:48px;height:48px}.method strong{font-size:1rem;word-break:break-all}}
-@media (hover:none){.method:hover,.prod:hover,.btn-ghost:hover,.btn-primary:hover{transform:none}}
+.method strong{font-size:1.15rem;direction:ltr;unicode-bidi:plaintext;display:block}
+.contact-cta{margin-top:34px;display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+@media (max-width:760px){.methods{grid-template-columns:1fr}}
+@media (max-width:420px){.method{padding:16px;gap:14px}.method .mi{width:48px;height:48px}.method strong{font-size:1rem;word-break:break-all}}
+@media (hover:none){.method:hover,.prod:hover,.btn-ghost:hover,.btn-primary:hover,.pf:hover{transform:none}}
+
+/* ===== Portfolio ===== */
+.pf-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:26px;margin-top:60px}
+.pf{position:relative;border-radius:var(--radius);border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));padding:14px 14px 22px;display:flex;flex-direction:column;transition:transform .5s,border-color .5s,box-shadow .5s;scroll-margin-top:90px}
+.pf:hover{transform:translateY(-8px);border-color:color-mix(in srgb,var(--c) 60%,transparent);box-shadow:0 30px 60px -30px var(--c)}
+.pf-media{position:relative;aspect-ratio:9/16;border-radius:20px;overflow:hidden;background:#0b0716}
+.pf-media video{display:block;width:100%;height:100%;object-fit:cover;background:#0b0716}
+.pf-ver{position:absolute;top:12px;right:12px;left:12px;display:flex;gap:6px;justify-content:center;z-index:2}
+.pf-ver button{min-height:44px;padding:8px 16px;border-radius:100px;border:1px solid rgba(255,255,255,.35);background:rgba(7,4,15,.6);backdrop-filter:blur(10px);color:#fff;font:700 .9rem 'Heebo',sans-serif;cursor:pointer}
+.pf-ver button[aria-pressed=true]{background:#fff;color:#000;border-color:#fff}
+.pf-chip{align-self:flex-start;margin:18px 8px 8px;padding:5px 12px;border-radius:100px;font-size:.82rem;font-weight:700;background:color-mix(in srgb,var(--c) 22%,transparent);border:1px solid color-mix(in srgb,var(--c) 55%,transparent)}
+.pf h3{font-family:'Secular One';font-size:1.45rem;line-height:1.2;margin:4px 8px 6px}
+.pf p{color:var(--muted);font-size:.95rem;margin:0 8px 18px}
+.pf-actions{margin-top:auto;padding:0 8px;display:flex;gap:10px}
+.pf-actions .btn{flex:1;justify-content:center;padding:12px 16px;font-size:.95rem;min-height:48px}
+@media (max-width:640px){
+  .pf-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;margin-inline:-5vw;padding:6px 5vw 18px;scrollbar-width:none}
+  .pf-grid::-webkit-scrollbar{display:none}
+  .pf{flex:0 0 78vw;scroll-snap-align:center}
+}
+.pf-swipe{display:none;color:var(--muted);font-size:.9rem;text-align:center;margin-top:10px}
+@media (max-width:640px){.pf-swipe{display:block}}
 
 /* ===== Footer ===== */
 footer{border-top:1px solid var(--line);padding:60px 6vw 40px;text-align:center;position:relative;overflow:hidden}
@@ -392,18 +394,16 @@ footer p{color:var(--muted);margin-top:20px;font-size:.9rem}
 /* Confetti */
 .confetti{position:fixed;width:10px;height:14px;z-index:9998;pointer-events:none;border-radius:2px}
 
-/* Floating WhatsApp */
-.wa-float{position:fixed;bottom:calc(22px + env(safe-area-inset-bottom));left:22px;z-index:800;width:62px;height:62px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 30px -5px rgba(37,211,102,.6);transition:.3s;animation:waIn 1s 2.5s both}
-.wa-float:hover{transform:scale(1.12) rotate(-8deg)}
-.wa-float svg{width:32px;fill:#fff}
-.wa-float::after{content:'';position:absolute;inset:0;border-radius:50%;border:2px solid #25d366;animation:ripple 2s infinite}
-@keyframes waIn{from{transform:scale(0)}}
+.footer-contact{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 22px;margin-top:22px}
+.footer-contact a{color:var(--text);display:inline-block;padding:10px 4px;direction:ltr}
+.footer-contact a:hover{color:var(--cyan)}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}html{scroll-behavior:auto}}
 html.a11y-still .hero h1 .line span,html.a11y-still .hero-fade{transform:none!important;opacity:1!important}
 html.a11y-still #loader{display:none}
 </style>
 <script src="assets/a11y.js"></script>
+<script src="assets/contact-fab.js" data-main defer></script>
 </head>
 <body class="loading">
 
@@ -425,6 +425,7 @@ html.a11y-still #loader{display:none}
   <a href="#top" class="logo" aria-label="GolanAI — לראש העמוד"><i aria-hidden="true"></i><span>Golan<b>AI</b></span></a>
   <ul class="nav-links" id="navLinks">
     <li><a href="#events">אירועים</a></li>
+    <li><a href="#portfolio">עבודות</a></li>
     <li><a href="#products">מה אני בונה</a></li>
     <li><a href="#process">איך זה עובד</a></li>
     <li><a href="#about">עליי</a></li>
@@ -448,7 +449,7 @@ html.a11y-still #loader{display:none}
     <p class="lead hero-fade" style="transition-delay:.5s">סרטוני הזמנה קולנועיים ואתרי הזמנה עם גלילה אינטראקטיבית — מותאמים אישית לאירוע שלכם, נשלחים בוואטסאפ, ומשאירים את האורחים עם פה פתוח.</p>
     <div class="hero-ctas hero-fade" style="transition-delay:.65s">
       <a href="#contact" class="btn btn-primary magnetic"><span class="shine"></span>אני רוצה הזמנה כזאת <span aria-hidden="true">←</span></a>
-      <a href="#products" class="btn btn-ghost magnetic">לראות דוגמאות</a>
+      <a href="#portfolio" class="btn btn-ghost magnetic">לראות דוגמאות</a>
     </div>
     <div class="hero-stats hero-fade" style="transition-delay:.8s">
       <div><strong class="grad-text">48h</strong><span>זמן אספקה</span></div>
@@ -503,10 +504,10 @@ html.a11y-still #loader{display:none}
     <p class="lead reveal" style="--d:.2s">אני לא עובד עם תבניות משעממות. כל הזמנה נבנית מאפס סביב הסיפור, הסגנון והאנרגיה של האירוע שלכם.</p>
   </div>
   <div class="events-grid">
-    <div class="ev tilt reveal" style="--d:0s;--c:var(--pink)"><div class="ev-in"><span class="ev-emoji" aria-hidden="true">💍</span><h3>חתונה</h3><p>סרטון Save the Date קולנועי, אתר עם הסיפור שלכם, ספירה לאחור, ניווט ואישורי הגעה.</p><span class="arrow" aria-hidden="true">←</span></div></div>
-    <div class="ev tilt reveal" style="--d:.1s;--c:var(--cyan)"><div class="ev-in"><span class="ev-emoji" aria-hidden="true">📜</span><h3>בר / בת מצווה</h3><p>הזמנה שמרגישה כמו טריילר לסרט — עם החתן/כלה בתפקיד הראשי, בסגנון שהם בוחרים.</p><span class="arrow" aria-hidden="true">←</span></div></div>
-    <div class="ev tilt reveal" style="--d:.2s;--c:var(--lime)"><div class="ev-in"><span class="ev-emoji" aria-hidden="true">👶</span><h3>ברית / בריתה</h3><p>הזמנה מרגשת ומהירה — מוכנה תוך שעות, כי בברית אין זמן לחכות.</p><span class="arrow" aria-hidden="true">←</span></div></div>
-    <div class="ev tilt reveal" style="--d:.3s;--c:var(--gold)"><div class="ev-in"><span class="ev-emoji" aria-hidden="true">🎉</span><h3>כל אירוע</h3><p>ימי הולדת, חינה, אירוסין, אירועי חברה, מסיבות — אם יש אורחים, יש הזמנה מטורפת.</p><span class="arrow" aria-hidden="true">←</span></div></div>
+    <a href="#pf-wedding" class="ev tilt reveal" style="--d:0s;--c:var(--pink)"><div class="ev-in"><span class="ev-emoji" aria-hidden="true">💍</span><h3>חתונה</h3><p>סרטון Save the Date קולנועי, אתר עם הסיפור שלכם, ספירה לאחור, ניווט ואישורי הגעה.</p><span class="arrow" aria-hidden="true">←</span><span class="sr-only"> — לדוגמה</span></div></a>
+    <a href="#pf-bat" class="ev tilt reveal" style="--d:.1s;--c:var(--cyan)"><div class="ev-in"><span class="ev-emoji" aria-hidden="true">📜</span><h3>בר / בת מצווה</h3><p>הזמנה שמרגישה כמו טריילר לסרט — עם החתן/כלה בתפקיד הראשי, בסגנון שהם בוחרים.</p><span class="arrow" aria-hidden="true">←</span><span class="sr-only"> — לדוגמה</span></div></a>
+    <a href="#pf-brit" class="ev tilt reveal" style="--d:.2s;--c:var(--lime)"><div class="ev-in"><span class="ev-emoji" aria-hidden="true">👶</span><h3>ברית / בריתה</h3><p>הזמנה מרגשת ומהירה — מוכנה תוך שעות, כי בברית אין זמן לחכות.</p><span class="arrow" aria-hidden="true">←</span><span class="sr-only"> — לדוגמה</span></div></a>
+    <a href="#pf-engagement" class="ev tilt reveal" style="--d:.3s;--c:var(--gold)"><div class="ev-in"><span class="ev-emoji" aria-hidden="true">🎉</span><h3>כל אירוע</h3><p>ימי הולדת, חינה, אירוסין, אירועי חברה, מסיבות — אם יש אורחים, יש הזמנה מטורפת.</p><span class="arrow" aria-hidden="true">←</span><span class="sr-only"> — לדוגמה</span></div></a>
   </div>
 </section>
 
@@ -561,6 +562,73 @@ html.a11y-still #loader{display:none}
   </div>
 </section>
 
+<!-- Portfolio: every invitation site + its video -->
+<section id="portfolio">
+  <div class="center">
+    <div class="tag reveal">תיק עבודות</div>
+    <h2 class="title reveal" style="--d:.1s">הזמנות <span class="grad-text">שכבר יצאו לדרך</span></h2>
+    <p class="lead reveal" style="--d:.2s">לכל אירוע — סרטון הזמנה ואתר גלילה בעולם עיצובי משלו. צפו בסרטון, ואז היכנסו לאתר ותרגישו את החוויה של האורחים.</p>
+  </div>
+  <div class="pf-grid" id="pfGrid">
+    <article class="pf reveal" id="pf-wedding" style="--c:#d9b35c" aria-labelledby="pf-wedding-t">
+      <div class="pf-media">
+        <video aria-label="סרטון ההזמנה לחתונה של הילה ובנימין" src="סרטונים/חתונה2.mp4" poster="assets/portfolio/wedding.jpg" controls playsinline preload="none"></video>
+        <div class="pf-ver" role="group" aria-label="גרסת הסרטון">
+          <button type="button" aria-pressed="true" data-src="סרטונים/חתונה2.mp4" data-poster="assets/portfolio/wedding.jpg">גרסה 1</button>
+          <button type="button" aria-pressed="false" data-src="סרטונים/חתונה.mp4" data-poster="assets/portfolio/wedding1.jpg">גרסה 2</button>
+        </div>
+      </div>
+      <span class="pf-chip">💍 חתונה · 2 גרסאות סרטון</span>
+      <h3 id="pf-wedding-t">הילה &amp; בנימין מתחתנים</h3>
+      <p>מעטפה עם חותם שעווה שנפתחת, נייר שמנת ונגיעות זהב — אלגנטי, רומנטי ונקי.</p>
+      <div class="pf-actions"><a class="btn btn-primary" href="אתרים/hila-binyamin-site/index.html"><span class="shine"></span>לאתר ההזמנה <span aria-hidden="true">←</span></a></div>
+    </article>
+    <article class="pf reveal" id="pf-bat" style="--c:#f5c518;--d:.05s" aria-labelledby="pf-bat-t">
+      <div class="pf-media"><video aria-label="סרטון ההזמנה לבר המצווה של נועם" src="סרטונים/בר-מצווה-באטמן.mp4" poster="assets/portfolio/bat.jpg" controls playsinline preload="none"></video></div>
+      <span class="pf-chip">🦇 בר מצווה · גיבור הלילה</span>
+      <h3 id="pf-bat-t">הבר מצווה של נועם</h3>
+      <p>עיר בלילה גשום, זרקור בשמיים ומשימה סודית — הזמנה בסגנון סרט פעולה אפל.</p>
+      <div class="pf-actions"><a class="btn btn-primary" href="אתרים/bar-mitzvah-bat/index.html"><span class="shine"></span>לאתר ההזמנה <span aria-hidden="true">←</span></a></div>
+    </article>
+    <article class="pf reveal" id="pf-spider" style="--c:#ff3b4f;--d:.1s" aria-labelledby="pf-spider-t">
+      <div class="pf-media"><video aria-label="סרטון ההזמנה לבר המצווה של איתי" src="סרטונים/בר-מצווה-ספיידרמן.mp4" poster="assets/portfolio/spider.jpg" controls playsinline preload="none"></video></div>
+      <span class="pf-chip">🕸️ בר מצווה · קומיקס</span>
+      <h3 id="pf-spider-t">הבר מצווה של איתי</h3>
+      <p>קורי עכביש, ירח מלא ובועות קומיקס — גיבור על חדש נולד.</p>
+      <div class="pf-actions"><a class="btn btn-primary" href="אתרים/bar-mitzvah-spider/index.html"><span class="shine"></span>לאתר ההזמנה <span aria-hidden="true">←</span></a></div>
+    </article>
+    <article class="pf reveal" id="pf-princess" style="--c:#c86bff;--d:.15s" aria-labelledby="pf-princess-t">
+      <div class="pf-media"><video aria-label="סרטון ההזמנה לבת המצווה של מאיה" src="סרטונים/בת-מצווה-נסיכות.mp4" poster="assets/portfolio/princess.jpg" controls playsinline preload="none"></video></div>
+      <span class="pf-chip">👑 בת מצווה · נשף נסיכות</span>
+      <h3 id="pf-princess-t">הנשף של מאיה</h3>
+      <p>טירה קסומה, כתר זהב ושובל נצנצים — ערב של נסיכה.</p>
+      <div class="pf-actions"><a class="btn btn-primary" href="אתרים/bat-mitzvah-princess/index.html"><span class="shine"></span>לאתר ההזמנה <span aria-hidden="true">←</span></a></div>
+    </article>
+    <article class="pf reveal" id="pf-brit" style="--c:#5aa9ff" aria-labelledby="pf-brit-t">
+      <div class="pf-media"><video aria-label="סרטון ההזמנה לברית המילה" src="סרטונים/ברית-מילה.mp4" poster="assets/portfolio/brit.jpg" controls playsinline preload="none"></video></div>
+      <span class="pf-chip">👶 ברית מילה</span>
+      <h3 id="pf-brit-t">ברית המילה לבן של מיכל ויוסי</h3>
+      <p>שמיים תכלת, עננים רכים, ירח ודגלונים — מתוק, שמח ומוכן תוך שעות.</p>
+      <div class="pf-actions"><a class="btn btn-primary" href="אתרים/brit/index.html"><span class="shine"></span>לאתר ההזמנה <span aria-hidden="true">←</span></a></div>
+    </article>
+    <article class="pf reveal" id="pf-engagement" style="--c:#e8c27a;--d:.05s" aria-labelledby="pf-engagement-t">
+      <div class="pf-media"><video aria-label="סרטון ההזמנה למסיבת האירוסין של רוני ודניאל" src="סרטונים/מסיבת-אירוסין.mp4" poster="assets/portfolio/engagement.jpg" controls playsinline preload="none"></video></div>
+      <span class="pf-chip">🥂 מסיבת אירוסין</span>
+      <h3 id="pf-engagement-t">רוני &amp; דניאל מתארסים</h3>
+      <p>טבעות זהב, בוקה מנצנץ ו״אמרה כן!״ — חגיגה זוהרת.</p>
+      <div class="pf-actions"><a class="btn btn-primary" href="אתרים/engagement/index.html"><span class="shine"></span>לאתר ההזמנה <span aria-hidden="true">←</span></a></div>
+    </article>
+    <article class="pf reveal" id="pf-challah" style="--c:#d39a4a;--d:.1s" aria-labelledby="pf-challah-t">
+      <div class="pf-media"><video aria-label="סרטון ההזמנה לערב הפרשת חלה לכבוד שירה" src="סרטונים/הפרשת-חלה.mp4" poster="assets/portfolio/challah.jpg" controls playsinline preload="none"></video></div>
+      <span class="pf-chip">🍞 הפרשת חלה</span>
+      <h3 id="pf-challah-t">ערב הפרשת חלה לכבוד שירה</h3>
+      <p>חלות זהובות, שיבולי חיטה וגוונים חמים — ערב נשי מרגש.</p>
+      <div class="pf-actions"><a class="btn btn-primary" href="אתרים/hafrashat-challah/index.html"><span class="shine"></span>לאתר ההזמנה <span aria-hidden="true">←</span></a></div>
+    </article>
+  </div>
+  <p class="pf-swipe" aria-hidden="true">החליקו לעוד הזמנות ←</p>
+</section>
+
 <!-- Bento features -->
 <section>
   <div class="center">
@@ -606,47 +674,17 @@ html.a11y-still #loader{display:none}
 <!-- About -->
 <section id="about">
   <div class="about">
-    <div class="avatar-wrap reveal zoom" aria-hidden="true">
-      <div class="avatar-ring"></div>
-      <div class="avatar">
-        <div class="code">const invite = await studio.create({
-  event: "wedding",
-  style: "cinematic",
-  magic: true
-});
-
-scroll.animate(invite, {
-  reveal: "story",
-  wow: Infinity
-});
-
-guests.forEach(g =>
-  g.send(invite.link)
-);
-
-// ✨ made with love
-const invite = await studio.create({
-  event: "bar-mitzvah",
-  style: "epic",
-  magic: true
-});
-
-scroll.animate(invite, {
-  reveal: "story",
-  wow: Infinity
-});
-
-guests.forEach(g =>
-  g.send(invite.link)
-);
-
-// ✨ made with love</div>
-        <div class="me">👨‍💻</div>
-      </div>
+    <div class="story reveal zoom">
+      <a class="story-avatar" href="https://instagram.com/golanrozov" target="_blank" rel="noopener" aria-label="גולן רוזוב באינסטגרם (@golanrozov)">
+        <span class="story-dash" aria-hidden="true"></span>
+        <span class="story-ring" aria-hidden="true"></span>
+        <span class="story-photo"><img src="assets/golan.jpg" alt="גולן רוזוב" width="640" height="640" loading="lazy"></span>
+      </a>
+      <a class="story-handle" href="https://instagram.com/golanrozov" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM21.9 7.9c-.1-1.6-.4-3-1.6-4.2S17.7 2.2 16.1 2.1C14.5 2 9.5 2 7.9 2.1c-1.6.1-3 .4-4.2 1.6S2.2 6.3 2.1 7.9C2 9.5 2 14.5 2.1 16.1c.1 1.6.4 3 1.6 4.2s2.6 1.5 4.2 1.6c1.6.1 6.6.1 8.2 0 1.6-.1 3-.4 4.2-1.6s1.5-2.6 1.6-4.2c.1-1.6.1-6.6 0-8.2z"/></svg>@golanrozov</a>
     </div>
     <div>
       <div class="tag reveal">קצת עליי</div>
-      <h2 class="title reveal" style="--d:.1s">היי, אני <span class="grad-text">המפתח</span><br>מאחורי הקסם 👋</h2>
+      <h2 class="title reveal" style="--d:.1s">היי, אני <span class="grad-text">גולן רוזוב</span><br>המפתח מאחורי הקסם <span aria-hidden="true">👋</span></h2>
       <p class="reveal" style="--d:.2s">אני <b>מפתח תוכנה ויוצר תוכן דיגיטלי</b> שמתמחה בבניית חוויות דיגיטליות מרהיבות. אני משלב בין <b>פיתוח ווב מתקדם</b> לבין <b>עיצוב ואנימציה קולנועיים</b> — כדי להפוך הזמנה רגילה לחוויה שאורחים מדברים עליה.</p>
       <p class="reveal" style="--d:.3s">כל פרויקט אצלי מקבל יחס אישי: אני מקשיב לסיפור שלכם, מבין את הוייב, ובונה משהו שלא היה קיים לפני כן. בלי תבניות, בלי קיצורי דרך.</p>
       <div class="skill-tags reveal" style="--d:.4s">
@@ -662,77 +700,50 @@ guests.forEach(g =>
   <div class="center">
     <div class="tag reveal">צור קשר</div>
     <h2 class="title reveal" style="--d:.1s">יש לכם אירוע? <br><span class="grad-text">בואו נעשה אותו בלתי נשכח.</span></h2>
-    <p class="lead reveal" style="--d:.2s">השאירו פרטים ואחזור אליכם תוך שעות ספורות — או דברו איתי ישירות.</p>
+    <p class="lead reveal" style="--d:.2s">דברו איתי ישירות — בוואטסאפ, בטלפון או במייל. אחזור אליכם תוך שעות ספורות.</p>
   </div>
   <div class="contact">
     <div class="methods">
-      <a class="method reveal right" id="mWhatsapp" target="_blank" rel="noopener" style="--mc:#25d366">
+      <a class="method reveal" id="mWhatsapp" target="_blank" rel="noopener" style="--mc:#25d366">
         <span class="mi" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.7.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></span>
         <div><small>וואטסאפ — הדרך הכי מהירה</small><strong id="tWhatsapp"></strong></div>
       </a>
-      <a class="method reveal right" id="mPhone" style="--mc:var(--pink);--d:.1s">
+      <a class="method reveal" id="mPhone" style="--mc:var(--pink);--d:.1s">
         <span class="mi" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></span>
         <div><small>טלפון</small><strong id="tPhone"></strong></div>
       </a>
-      <a class="method reveal right" id="mEmail" style="--mc:var(--violet);--d:.2s">
+      <a class="method reveal" id="mEmail" style="--mc:var(--violet);--d:.2s">
         <span class="mi" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M20 4H4a2 2 0 0 0-2 2v12c0 1.1.9 2 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5z"/></svg></span>
         <div><small>אימייל</small><strong id="tEmail"></strong></div>
       </a>
-      <a class="method reveal right" id="mInsta" target="_blank" rel="noopener" style="--mc:#e1306c;--d:.3s">
+      <a class="method reveal" id="mInsta" target="_blank" rel="noopener" style="--mc:#e1306c;--d:.3s">
         <span class="mi" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM21.9 7.9c-.1-1.6-.4-3-1.6-4.2S17.7 2.2 16.1 2.1C14.5 2 9.5 2 7.9 2.1c-1.6.1-3 .4-4.2 1.6S2.2 6.3 2.1 7.9C2 9.5 2 14.5 2.1 16.1c.1 1.6.4 3 1.6 4.2s2.6 1.5 4.2 1.6c1.6.1 6.6.1 8.2 0 1.6-.1 3-.4 4.2-1.6s1.5-2.6 1.6-4.2c.1-1.6.1-6.6 0-8.2z"/></svg></span>
         <div><small>אינסטגרם — דוגמאות עבודות</small><strong id="tInsta"></strong></div>
       </a>
     </div>
 
-    <form class="form reveal left" id="form" style="--d:.15s" novalidate>
-      <p class="form-note" style="margin:0 0 14px;text-align:right">שדות המסומנים ב-* הם חובה</p>
-      <div class="row">
-        <div class="field"><input id="fName" name="name" placeholder=" " required aria-required="true" autocomplete="name" aria-describedby="fName-err"><label for="fName">שם מלא *</label><p class="err" id="fName-err"></p></div>
-        <div class="field"><input id="fPhone" name="phone" type="tel" inputmode="tel" placeholder=" " required aria-required="true" autocomplete="tel" dir="ltr" style="text-align:right" aria-describedby="fPhone-err"><label for="fPhone">טלפון *</label><p class="err" id="fPhone-err"></p></div>
-      </div>
-      <fieldset class="chips">
-        <legend>סוג האירוע</legend>
-        <input type="radio" name="ev" id="e1" value="חתונה" checked><label for="e1"><span aria-hidden="true">💍&nbsp;</span>חתונה</label>
-        <input type="radio" name="ev" id="e2" value="בר/בת מצווה"><label for="e2"><span aria-hidden="true">📜&nbsp;</span>בר/בת מצווה</label>
-        <input type="radio" name="ev" id="e3" value="ברית"><label for="e3"><span aria-hidden="true">👶&nbsp;</span>ברית</label>
-        <input type="radio" name="ev" id="e4" value="אירוע אחר"><label for="e4"><span aria-hidden="true">🎉&nbsp;</span>אחר</label>
-      </fieldset>
-      <div class="row">
-        <div class="field">
-          <select id="fType"><option>סרטון הזמנה + אתר גלילה</option><option>סרטון הזמנה בלבד</option><option>אתר גלילה בלבד</option><option>עוד לא בטוח/ה</option></select>
-          <label for="fType">מה מעניין אתכם?</label>
-        </div>
-        <div class="field"><input id="fDate" name="date" type="date"><label for="fDate">תאריך האירוע</label></div>
-      </div>
-      <div class="field"><textarea id="fMsg" name="message" placeholder=" "></textarea><label for="fMsg">ספרו לי קצת על האירוע והחלום שלכם...</label></div>
-      <button class="btn btn-primary" type="submit"><span class="shine"></span>שליחה <span aria-hidden="true">🚀</span></button>
-      <p class="form-note">הפרטים נשלחים ישירות אליי בוואטסאפ (נפתח בחלון חדש) · מענה תוך שעות ספורות</p>
-      <p class="sr-only" id="formStatus" role="status" aria-live="polite"></p>
-      <div class="success" id="success">
-        <div class="check" aria-hidden="true">✓</div>
-        <h3 tabindex="-1">איזה כיף! <span aria-hidden="true">🎉</span></h3>
-        <p style="color:var(--muted)">ההודעה מוכנה בוואטסאפ — רק ללחוץ שליחה.<br>אחזור אליכם בהקדם!</p>
-        <button type="button" class="btn btn-ghost" style="margin-top:20px" id="again">שליחה נוספת</button>
-      </div>
-    </form>
   </div>
 </section>
 </main>
 
 <footer>
   <div class="footer-big" aria-hidden="true">GolanAI</div>
-  <p>© <span id="year"></span> GolanAI · הזמנות דיגיטליות לאירועים · נבנה באהבה <span aria-hidden="true">✨</span></p>
+  <nav class="footer-contact" aria-label="פרטי קשר">
+    <a href="tel:0584119010">058-4119010</a>
+    <a href="mailto:mrgoroz@gmail.com">mrgoroz@gmail.com</a>
+    <a href="https://instagram.com/golanrozov" target="_blank" rel="noopener">@golanrozov</a>
+  </nav>
+  <p>© <span id="year"></span> GolanAI · גולן רוזוב · הזמנות דיגיטליות לאירועים · נבנה באהבה <span aria-hidden="true">✨</span></p>
 </footer>
 
-<a class="wa-float" id="waFloat" target="_blank" rel="noopener" aria-label="שיחה איתי בוואטסאפ"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.7.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></a>
 
 <script>
 /* ============ ✏️ הפרטים שלך — לערוך כאן ============ */
 const CONTACT = {
-  whatsapp: "972500000000",          // מספר בפורמט בינלאומי, בלי + ובלי 0 בהתחלה
-  phoneDisplay: "050-000-0000",
-  email: "hello@example.com",
-  instagram: "your_instagram"        // שם משתמש בלי @
+  whatsapp: "972584119010",          // מספר בפורמט בינלאומי, בלי + ובלי 0 בהתחלה
+  phoneDisplay: "058-4119010",
+  email: "mrgoroz@gmail.com",
+  instagram: "golanrozov"            // שם משתמש בלי @
 };
 /* =================================================== */
 window.SITE = { whatsapp: CONTACT.whatsapp };   // accessibility statement contact (assets/a11y.js)
@@ -743,7 +754,7 @@ const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches || do
 const touch = matchMedia('(hover: none)').matches;
 
 // Contact links
-$('#mWhatsapp').href = $('#waFloat').href = `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent('היי! ראיתי את האתר ואשמח לשמוע על הזמנה לאירוע 🎉')}`;
+$('#mWhatsapp').href = `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent('היי! ראיתי את האתר ואשמח לשמוע על הזמנה לאירוע 🎉')}`;
 $('#tWhatsapp').textContent = CONTACT.phoneDisplay;
 $('#mPhone').href = `tel:${CONTACT.phoneDisplay.replace(/-/g,'')}`;
 $('#tPhone').textContent = CONTACT.phoneDisplay;
@@ -925,33 +936,14 @@ function confetti(x = innerWidth / 2, y = innerHeight / 2, n = 120) {
 }
 $('#playBtn').onclick = e => confetti(e.clientX, e.clientY, 80);
 
-// Form → WhatsApp
-const setErr = (f, msg) => {
-  f.setAttribute('aria-invalid', msg ? 'true' : 'false');
-  $('#' + f.id + '-err').textContent = msg;
-  if (msg && !still()) f.animate([{transform:'translateX(0)'},{transform:'translateX(-8px)'},{transform:'translateX(8px)'},{transform:'translateX(0)'}],{duration:300,iterations:2});
-};
-const validPhone = v => /^(?:\+?972-?|0)(?:5\d|7\d|[2-489])\d{7}$/.test(v.replace(/[\s\-().]/g, ''));
-$('#form').addEventListener('submit', e => {
-  e.preventDefault();
-  const name = $('#fName'), tel = $('#fPhone');
-  const errs = [
-    [name, name.value.trim().length < 2 ? 'נא למלא שם מלא' : ''],
-    [tel, !tel.value.trim() ? 'נא למלא מספר טלפון' : !validPhone(tel.value) ? 'מספר הטלפון לא תקין, לדוגמה 050-1234567' : '']
-  ];
-  errs.forEach(([f, m]) => setErr(f, m));
-  const bad = errs.filter(([, m]) => m);
-  if (bad.length) { $('#formStatus').textContent = 'יש לתקן ' + bad.length + ' שדות בטופס'; bad[0][0].focus(); return; }
-  const ev = document.querySelector('input[name=ev]:checked').value;
-  const msg = `היי! 👋 השארתי פרטים באתר:\n\n👤 שם: ${name.value}\n📞 טלפון: ${tel.value}\n🎉 אירוע: ${ev}\n✨ מעוניין/ת ב: ${$('#fType').value}\n📅 תאריך: ${$('#fDate').value || 'טרם נקבע'}\n💬 ${$('#fMsg').value || ''}`;
-  window.open(`https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(msg)}`, '_blank');
-  $('#success').classList.add('show');
-  $('#success h3').focus();
-  const r = $('#form').getBoundingClientRect();
-  confetti(r.left + r.width / 2, r.top + r.height / 2, 160);
+// Portfolio: one video at a time, version switch on the wedding card
+const pfVideos = $$('.pf video');
+pfVideos.forEach(v => v.addEventListener('play', () => pfVideos.forEach(o => { if (o !== v) o.pause(); })));
+$$('.pf-ver button').forEach(b => b.onclick = () => {
+  const v = b.closest('.pf-media').querySelector('video');
+  b.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  const playing = !v.paused; v.src = b.dataset.src; v.poster = b.dataset.poster; if (playing) v.play();
 });
-[$('#fName'), $('#fPhone')].forEach(f => f.addEventListener('input', () => { if (f.getAttribute('aria-invalid') === 'true') setErr(f, ''); }));
-$('#again').onclick = () => { $('#form').reset(); $('#success').classList.remove('show'); $('#formStatus').textContent = ''; $('#fName').focus(); };
 </script>
 </body>
 </html>

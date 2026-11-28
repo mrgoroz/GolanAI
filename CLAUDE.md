@@ -21,6 +21,9 @@ Hebrew event invitations: sites in `אתרים/<event>/` and HyperFrames videos 
 - Every site in `אתרים/` must be accessible (♿ menu, accessibility statement, keyboard, screen
   readers), with a **Waze** button to the venue, a **WhatsApp** button to the hosts, and an
   **RSVP** form: name, phone, coming yes/no, and number of guests (only when coming).
+- All phones/WhatsApp on every site are Golan's (058-4119010 / `972584119010`), and every site
+  loads `assets/contact-fab.js` (floating WhatsApp + mobile-only call button). New sites also get a
+  card in the main `index.html` `#portfolio` section, with their video from `סרטונים/`.
 - Follow the `/site-essentials` skill. The shared code lives in `tools/site-kit/` (edit there, then
   copy to every site's `assets/`). Run `python3 tools/check_site_essentials.py` until it prints OK.
 

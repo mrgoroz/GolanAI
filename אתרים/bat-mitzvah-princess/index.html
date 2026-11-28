@@ -6,8 +6,7 @@
 <title>הנשף של מאיה · בת מצווה 04.03.27</title>
 <meta name="description" content="הנסיכה מאיה חוגגת בת מצווה! יום חמישי 04.03.2027, גני ארמון הוורדים, קיסריה.">
 <meta name="theme-color" content="#2a0f4a">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bellefair&family=Amatic+SC:wght@700&family=Assistant:wght@300;400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/fonts.css">
 <link rel="stylesheet" href="assets/base.css">
 <script src="assets/a11y.js"></script>
 <style>
@@ -146,7 +145,7 @@ body.ready .hero .sub{opacity:1;transform:none}
         <h2 class="h2" data-reveal="up">צפו <em>בהזמנה</em></h2>
         <p class="lead" data-reveal="up" data-delay=".15">ערב של ריקודים, נצנצים והפתעות – ואתם מוזמנים.</p>
       </div>
-      <div class="phone" data-reveal="scale"><video aria-label="סרטון ההזמנה" src="assets/invite.mp4" controls playsinline preload="metadata" poster="assets/poster.jpg"></video></div>
+      <div class="phone" data-reveal="scale"><video aria-label="סרטון ההזמנה" src="assets/invite.mp4" controls playsinline preload="metadata" poster="assets/poster.webp"></video></div>
     </div>
   </section>
 
@@ -179,6 +178,20 @@ body.ready .hero .sub{opacity:1;transform:none}
     </div>
   </section>
 
+  <section class="sec" id="gift">
+    <div class="wrap" style="max-width:760px;text-align:center">
+      <span class="eyebrow" data-reveal="up">מתנה</span>
+      <h2 class="h2" data-reveal="up">מתנה <em>לנסיכה</em></h2>
+      <p class="lead" data-reveal="up">רוצים לפנק את מאיה? אפשר להעביר מתנה בקלות ב-Bit או ב-PayBox.</p>
+      <div class="gift-grid" data-reveal="up" data-delay=".15">
+          <a class="gift gift-bit" data-gift="bit" target="_blank" rel="noopener"><span class="gift-name">bit</span><span class="gift-sub">העברה למספר <b data-gift-phone>058-4119010</b></span><span class="gift-go" aria-hidden="true">שליחה ב-Bit ←</span></a>
+          <a class="gift gift-paybox" data-gift="paybox" target="_blank" rel="noopener"><span class="gift-name">PayBox</span><span class="gift-sub">העברה למספר <b data-gift-phone>058-4119010</b></span><span class="gift-go" aria-hidden="true">שליחה ב-PayBox ←</span></a>
+        </div>
+      <button type="button" class="btn" data-gift-copy data-reveal="up">העתקת מספר הטלפון</button>
+      <p class="gift-status" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
   <section class="sec" id="rsvp">
     <div class="wrap" style="max-width:760px">
       <span class="eyebrow" data-reveal="up">אישור הגעה</span>
@@ -194,7 +207,7 @@ body.ready .hero .sub{opacity:1;transform:none}
           <div class="field guests-field"><label for="g">כמה אורחים?</label><div class="stepper"><button type="button" data-d="-1" aria-label="הפחתת מספר המגיעים">−</button><input id="g" name="guests" type="number" min="1" max="20" value="2" inputmode="numeric"><button type="button" data-d="1" aria-label="הוספת מגיע">+</button></div></div>
           <button class="btn primary" type="submit">שליחה</button>
           <p class="form-status" role="status" aria-live="polite"></p>
-          <p class="demo-note">שאלות? <a data-whatsapp target="_blank" rel="noopener">כתבו לנו בווטסאפ</a> או התקשרו: <a href="tel:0543216789" dir="ltr">054-3216789</a></p>
+          <p class="demo-note">שאלות? <a data-whatsapp target="_blank" rel="noopener">כתבו לנו בווטסאפ</a> או התקשרו: <a href="tel:0584119010" dir="ltr">058-4119010</a></p>
         </form>
         <div class="rsvp-done"><h3 class="goldtxt">תודה <span class="rsvp-name"></span>!</h3><p>נתראה בנשף ✨</p><a class="btn primary" data-rsvp-wa hidden target="_blank" rel="noopener">שליחת האישור בווטסאפ</a></div>
       </div>
@@ -204,7 +217,7 @@ body.ready .hero .sub{opacity:1;transform:none}
 <footer><p class="goldtxt" style="font-family:var(--font-d);font-size:56px">משפחת שמעוני</p><p class="hand" style="font-size:32px">מחכים לרקוד איתכם</p></footer>
 
 <script>
-window.SITE = { whatsapp: '972543216789', particles: 'sparkle', colors: ['#fff4d0', '#ffb0d6', '#ffffff', '#d9c2ff'], introMs: 2200,
+window.SITE = { whatsapp: '972584119010', particles: 'sparkle', colors: ['#fff4d0', '#ffb0d6', '#ffffff', '#d9c2ff'], introMs: 2200,
   event: { title: 'בת המצווה של מאיה', start: '2027-03-04T19:00:00', end: '2027-03-04T23:59:00', location: 'גני ארמון הוורדים, דרך הים 3, קיסריה', address: 'דרך הים 3, קיסריה' } };
 (() => {
   const NS = 'http://www.w3.org/2000/svg', mk = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); p.appendChild(e); return e; };
@@ -217,5 +230,7 @@ window.SITE = { whatsapp: '972543216789', particles: 'sparkle', colors: ['#fff4d
 })();
 </script>
 <script src="assets/engine.js"></script>
+<script src="assets/gift.js" defer></script>
+<script src="assets/contact-fab.js" defer></script>
 </body>
 </html>

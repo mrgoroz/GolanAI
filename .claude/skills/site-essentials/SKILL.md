@@ -17,12 +17,14 @@ are coming).** A site is not done until `tools/check_site_essentials.py` prints 
 | `a11y.js` | Accessibility menu (text size, high contrast, grayscale, stop animations, highlight links, readable font, reset, saved in localStorage), an accessibility statement dialog (IS 5568 / WCAG 2.1 AA), skip links to `#main` and `#rsvp`, visible focus ring, screen-reader fixes (decorative canvases, "(נפתח בחלון חדש)" on new-tab links, video/iframe labels), and prefers-reduced-motion support. No third-party code. |
 | `engine.js` | Waze/Google Maps/calendar links, WhatsApp links, RSVP validation and delivery, music button with `aria-pressed`, countdown as `role="timer"`. |
 | `base.css` | Shared styles, including the RSVP form, error and status styles, and `[hidden]`. |
+| `contact-fab.js` | Floating WhatsApp button to Golan (058-4119010) on every screen, a call button on mobile only (≤820px), stacked above a bottom-left `.music-btn`, plus a "הזמנה דיגיטלית ע״י GolanAI" credit in `<footer>` linking back to the main site. Load before `</body>`: `<script src="assets/contact-fab.js" defer></script>` (main site adds `data-main`). Every site's `SITE.whatsapp` and `tel:` links use Golan's number: `972584119010` / `0584119010`. |
 
 **The kit is the source of truth.** Edit only the files in `tools/site-kit/`, then copy them into
 **every** site that uses them:
 
 ```bash
-for d in אתרים/*/; do cp tools/site-kit/a11y.js "$d/assets/";
+cp tools/site-kit/{a11y.js,contact-fab.js} assets/    # main site
+for d in אתרים/*/; do cp tools/site-kit/{a11y.js,contact-fab.js} "$d/assets/";
   [ -f "$d/assets/engine.js" ] && cp tools/site-kit/{engine.js,base.css} "$d/assets/"; done
 ```
 

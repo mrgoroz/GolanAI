@@ -1,0 +1,83 @@
+[
+  {
+    "file": "fonts/Amatic-SC-700-hebrew.woff2",
+    "kind": "font",
+    "license": "OFL-1.1",
+    "title": "Amatic SC",
+    "source": "https://fonts.google.com/specimen/Amatic+SC",
+    "download_url": "https://fonts.gstatic.com/s/amaticsc/v28/TUZ3zwprpvBS1izr_vOMscGKfLUC7WQ.woff2",
+    "downloaded": "2026-11-28"
+  },
+  {
+    "file": "fonts/Amatic-SC-700-latin-ext.woff2",
+    "kind": "font",
+    "license": "OFL-1.1",
+    "title": "Amatic SC",
+    "source": "https://fonts.google.com/specimen/Amatic+SC",
+    "download_url": "https://fonts.gstatic.com/s/amaticsc/v28/TUZ3zwprpvBS1izr_vOMscGKcLUC7WQ.woff2",
+    "downloaded": "2026-11-28"
+  },
+  {
+    "file": "fonts/Amatic-SC-700-latin-1.woff2",
+    "kind": "font",
+    "license": "OFL-1.1",
+    "title": "Amatic SC",
+    "source": "https://fonts.google.com/specimen/Amatic+SC",
+    "download_url": "https://fonts.gstatic.com/s/amaticsc/v28/TUZ3zwprpvBS1izr_vOMscGKfrUC.woff2",
+    "downloaded": "2026-11-28"
+  },
+  {
+    "file": "fonts/Assistant-300-hebrew.woff2",
+    "kind": "font",
+    "license": "OFL-1.1",
+    "title": "Assistant",
+    "source": "https://fonts.google.com/specimen/Assistant",
+    "download_url": "https://fonts.gstatic.com/s/assistant/v24/2sDcZGJYnIjSi6H75xkzamW5O7w.woff2",
+    "downloaded": "2026-11-28"
+  },
+  {
+    "file": "fonts/Assistant-300-latin-ext.woff2",
+    "kind": "font",
+    "license": "OFL-1.1",
+    "title": "Assistant",
+    "source": "https://fonts.google.com/specimen/Assistant",
+    "download_url": "https://fonts.gstatic.com/s/assistant/v24/2sDcZGJYnIjSi6H75xkzZmW5O7w.woff2",
+    "downloaded": "2026-11-28"
+  },
+  {
+    "file": "fonts/Assistant-300-latin-1.woff2",
+    "kind": "font",
+    "license": "OFL-1.1",
+    "title": "Assistant",
+    "source": "https://fonts.google.com/specimen/Assistant",
+    "download_url": "https://fonts.gstatic.com/s/assistant/v24/2sDcZGJYnIjSi6H75xkzaGW5.woff2",
+    "downloaded": "2026-11-28"
+  },
+  {
+    "file": "fonts/Bellefair-400-hebrew.woff2",
+    "kind": "font",
+    "license": "OFL-1.1",
+    "title": "Bellefair",
+    "source": "https://fonts.google.com/specimen/Bellefair",
+    "download_url": "https://fonts.gstatic.com/s/bellefair/v15/kJExBuYY6AAuhiXUxG1N-vo3lOc.woff2",
+    "downloaded": "2026-11-28"
+  },
+  {
+    "file": "fonts/Bellefair-400-latin-ext.woff2",
+    "kind": "font",
+    "license": "OFL-1.1",
+    "title": "Bellefair",
+    "source": "https://fonts.google.com/specimen/Bellefair",
+    "download_url": "https://fonts.gstatic.com/s/bellefair/v15/kJExBuYY6AAuhiXUxG1N9vo3lOc.woff2",
+    "downloaded": "2026-11-28"
+  },
+  {
+    "file": "fonts/Bellefair-400-latin-1.woff2",
+    "kind": "font",
+    "license": "OFL-1.1",
+    "title": "Bellefair",
+    "source": "https://fonts.google.com/specimen/Bellefair",
+    "download_url": "https://fonts.gstatic.com/s/bellefair/v15/kJExBuYY6AAuhiXUxG1N-Po3.woff2",
+    "downloaded": "2026-11-28"
+  }
+]

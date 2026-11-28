@@ -1,0 +1,83 @@
+[
+  {
+    "file": "fonts/Karantina-400-hebrew.woff2",
+    "kind": "font",
+    "license": "OFL-1.1",
+    "title": "Karantina",
+    "source": "https://fonts.google.com/specimen/Karantina",
+    "download_url": "https://fonts.gstatic.com/s/karantina/v13/buE0po24ccnh31GVMAB59Qo6wNU.woff2",
+    "downloaded": "2026-11-28"
+  },
+  {
+    "file": "fonts/Karantina-400-latin-ext.woff2",
+    "kind": "font",
+    "license": "OFL-1.1",
+    "title": "Karantina",
+    "source": "https://fonts.google.com/specimen/Karantina",
+    "download_url": "https://fonts.gstatic.com/s/karantina/v13/buE0po24ccnh31GVMAB5-Qo6wNU.woff2",
+    "downloaded": "2026-11-28"
+  },
+  {
+    "file": "fonts/Karantina-400-latin-1.woff2",
+    "kind": "font",
+    "license": "OFL-1.1",
+    "title": "Karantina",
+    "source": "https://fonts.google.com/specimen/Karantina",
+    "download_url": "https://fonts.gstatic.com/s/karantina/v13/buE0po24ccnh31GVMAB59wo6.woff2",
+    "downloaded": "2026-11-28"
+  },
+  {
+    "file": "fonts/Karantina-700-hebrew.woff2",
+    "kind": "font",
+    "license": "OFL-1.1",
+    "title": "Karantina",
+    "source": "https://fonts.google.com/specimen/Karantina",
+    "download_url": "https://fonts.gstatic.com/s/karantina/v13/buExpo24ccnh31GVMABxTC8v_fRPWiw.woff2",
+    "downloaded": "2026-11-28"
+  },
+  {
+    "file": "fonts/Karantina-700-latin-ext.woff2",
+    "kind": "font",
+    "license": "OFL-1.1",
+    "title": "Karantina",
+    "source": "https://fonts.google.com/specimen/Karantina",
+    "download_url": "https://fonts.gstatic.com/s/karantina/v13/buExpo24ccnh31GVMABxTC8v8fRPWiw.woff2",
+    "downloaded": "2026-11-28"
+  },
+  {
+    "file": "fonts/Karantina-700-latin-1.woff2",
+    "kind": "font",
+    "license": "OFL-1.1",
+    "title": "Karantina",
+    "source": "https://fonts.google.com/specimen/Karantina",
+    "download_url": "https://fonts.gstatic.com/s/karantina/v13/buExpo24ccnh31GVMABxTC8v__RP.woff2",
+    "downloaded": "2026-11-28"
+  },
+  {
+    "file": "fonts/Rubik-400-hebrew.woff2",
+    "kind": "font",
+    "license": "OFL-1.1",
+    "title": "Rubik",
+    "source": "https://fonts.google.com/specimen/Rubik",
+    "download_url": "https://fonts.gstatic.com/s/rubik/v31/iJWKBXyIfDnIV7nDrXyi0A.woff2",
+    "downloaded": "2026-11-28"
+  },
+  {
+    "file": "fonts/Rubik-400-latin-ext.woff2",
+    "kind": "font",
+    "license": "OFL-1.1",
+    "title": "Rubik",
+    "source": "https://fonts.google.com/specimen/Rubik",
+    "download_url": "https://fonts.gstatic.com/s/rubik/v31/iJWKBXyIfDnIV7nPrXyi0A.woff2",
+    "downloaded": "2026-11-28"
+  },
+  {
+    "file": "fonts/Rubik-400-latin-1.woff2",
+    "kind": "font",
+    "license": "OFL-1.1",
+    "title": "Rubik",
+    "source": "https://fonts.google.com/specimen/Rubik",
+    "download_url": "https://fonts.gstatic.com/s/rubik/v31/iJWKBXyIfDnIV7nBrXw.woff2",
+    "downloaded": "2026-11-28"
+  }
+]

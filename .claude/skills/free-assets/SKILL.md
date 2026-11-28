@@ -17,7 +17,9 @@ no copyright at all.**
    custom licenses, not YouTube Audio Library, not Incompetech. If in doubt — don't use it.
 2. **Fonts: Google Fonts (SIL OFL 1.1)** — free for any use including commercial, no credit
    needed in the video. Download the files; never a `fonts.googleapis.com` `<link>` in a
-   HyperFrames composition.
+   HyperFrames composition — nor in a site in `אתרים/` (self-hosted fonts load faster). For a
+   site add `--web` to the `font` command: woff2 split into hebrew/latin subsets, then link
+   `<link rel="stylesheet" href="assets/fonts.css">`.
 3. **Local only.** Every asset sits in `<project>/assets/` and is referenced by a relative path
    (`assets/music.mp3`, `assets/fonts.css`). A HyperFrames composition must not load anything
    from the network (render is deterministic, no network fetches).

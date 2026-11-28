@@ -74,7 +74,11 @@ def check(site: Path):
     # --- accessibility kit
     if not has('script', src='assets/a11y.js'):
         probs.append('missing <script src="assets/a11y.js"></script> in <head>')
-    for f in ('a11y.js',) + (('engine.js', 'base.css') if 'assets/engine.js' in s else ()):
+    if not has('script', src='assets/contact-fab.js'):
+        probs.append('missing <script src="assets/contact-fab.js" defer></script> (floating WhatsApp + mobile call to Golan)')
+    if not has('script', src='assets/gift.js') or 'data-gift="bit"' not in s or 'data-gift="paybox"' not in s:
+        probs.append('no Bit / PayBox gift section (<a class="gift gift-bit" data-gift="bit">, data-gift="paybox", <script src="assets/gift.js" defer>)')
+    for f in ('a11y.js', 'contact-fab.js', 'gift.js') + (('engine.js', 'base.css') if 'assets/engine.js' in s else ()):
         p = site / 'assets' / f
         if not p.exists():
             probs.append(f'assets/{f} missing — copy from tools/site-kit/')

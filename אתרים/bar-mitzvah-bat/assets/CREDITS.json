@@ -1,0 +1,56 @@
+[
+  {
+    "file": "fonts/Rubik-300-hebrew.woff2",
+    "kind": "font",
+    "license": "OFL-1.1",
+    "title": "Rubik",
+    "source": "https://fonts.google.com/specimen/Rubik",
+    "download_url": "https://fonts.gstatic.com/s/rubik/v31/iJWKBXyIfDnIV7nDrXyi0A.woff2",
+    "downloaded": "2026-11-28"
+  },
+  {
+    "file": "fonts/Rubik-300-latin-ext.woff2",
+    "kind": "font",
+    "license": "OFL-1.1",
+    "title": "Rubik",
+    "source": "https://fonts.google.com/specimen/Rubik",
+    "download_url": "https://fonts.gstatic.com/s/rubik/v31/iJWKBXyIfDnIV7nPrXyi0A.woff2",
+    "downloaded": "2026-11-28"
+  },
+  {
+    "file": "fonts/Rubik-300-latin-1.woff2",
+    "kind": "font",
+    "license": "OFL-1.1",
+    "title": "Rubik",
+    "source": "https://fonts.google.com/specimen/Rubik",
+    "download_url": "https://fonts.gstatic.com/s/rubik/v31/iJWKBXyIfDnIV7nBrXw.woff2",
+    "downloaded": "2026-11-28"
+  },
+  {
+    "file": "fonts/Suez-One-400-hebrew.woff2",
+    "kind": "font",
+    "license": "OFL-1.1",
+    "title": "Suez One",
+    "source": "https://fonts.google.com/specimen/Suez+One",
+    "download_url": "https://fonts.gstatic.com/s/suezone/v15/taiJGmd_EZ6rqscQgOFMmouQ-A.woff2",
+    "downloaded": "2026-11-28"
+  },
+  {
+    "file": "fonts/Suez-One-400-latin-ext.woff2",
+    "kind": "font",
+    "license": "OFL-1.1",
+    "title": "Suez One",
+    "source": "https://fonts.google.com/specimen/Suez+One",
+    "download_url": "https://fonts.gstatic.com/s/suezone/v15/taiJGmd_EZ6rqscQgOFAmouQ-A.woff2",
+    "downloaded": "2026-11-28"
+  },
+  {
+    "file": "fonts/Suez-One-400-latin-1.woff2",
+    "kind": "font",
+    "license": "OFL-1.1",
+    "title": "Suez One",
+    "source": "https://fonts.google.com/specimen/Suez+One",
+    "download_url": "https://fonts.gstatic.com/s/suezone/v15/taiJGmd_EZ6rqscQgOFOmos.woff2",
+    "downloaded": "2026-11-28"
+  }
+]

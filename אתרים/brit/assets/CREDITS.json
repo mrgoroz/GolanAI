@@ -1,0 +1,83 @@
+[
+  {
+    "file": "fonts/Assistant-300-hebrew.woff2",
+    "kind": "font",
+    "license": "OFL-1.1",
+    "title": "Assistant",
+    "source": "https://fonts.google.com/specimen/Assistant",
+    "download_url": "https://fonts.gstatic.com/s/assistant/v24/2sDcZGJYnIjSi6H75xkzamW5O7w.woff2",
+    "downloaded": "2026-11-28"
+  },
+  {
+    "file": "fonts/Assistant-300-latin-ext.woff2",
+    "kind": "font",
+    "license": "OFL-1.1",
+    "title": "Assistant",
+    "source": "https://fonts.google.com/specimen/Assistant",
+    "download_url": "https://fonts.gstatic.com/s/assistant/v24/2sDcZGJYnIjSi6H75xkzZmW5O7w.woff2",
+    "downloaded": "2026-11-28"
+  },
+  {
+    "file": "fonts/Assistant-300-latin-1.woff2",
+    "kind": "font",
+    "license": "OFL-1.1",
+    "title": "Assistant",
+    "source": "https://fonts.google.com/specimen/Assistant",
+    "download_url": "https://fonts.gstatic.com/s/assistant/v24/2sDcZGJYnIjSi6H75xkzaGW5.woff2",
+    "downloaded": "2026-11-28"
+  },
+  {
+    "file": "fonts/Secular-One-400-hebrew.woff2",
+    "kind": "font",
+    "license": "OFL-1.1",
+    "title": "Secular One",
+    "source": "https://fonts.google.com/specimen/Secular+One",
+    "download_url": "https://fonts.gstatic.com/s/secularone/v14/8QINdiTajsj_87rMuMdKyqDgOOhLLA.woff2",
+    "downloaded": "2026-11-28"
+  },
+  {
+    "file": "fonts/Secular-One-400-latin-ext.woff2",
+    "kind": "font",
+    "license": "OFL-1.1",
+    "title": "Secular One",
+    "source": "https://fonts.google.com/specimen/Secular+One",
+    "download_url": "https://fonts.gstatic.com/s/secularone/v14/8QINdiTajsj_87rMuMdKyqDsOOhLLA.woff2",
+    "downloaded": "2026-11-28"
+  },
+  {
+    "file": "fonts/Secular-One-400-latin-1.woff2",
+    "kind": "font",
+    "license": "OFL-1.1",
+    "title": "Secular One",
+    "source": "https://fonts.google.com/specimen/Secular+One",
+    "download_url": "https://fonts.gstatic.com/s/secularone/v14/8QINdiTajsj_87rMuMdKyqDiOOg.woff2",
+    "downloaded": "2026-11-28"
+  },
+  {
+    "file": "fonts/Varela-Round-400-hebrew.woff2",
+    "kind": "font",
+    "license": "OFL-1.1",
+    "title": "Varela Round",
+    "source": "https://fonts.google.com/specimen/Varela+Round",
+    "download_url": "https://fonts.gstatic.com/s/varelaround/v21/w8gdH283Tvk__Lua32TysjIfpcuPP9g.woff2",
+    "downloaded": "2026-11-28"
+  },
+  {
+    "file": "fonts/Varela-Round-400-latin-ext.woff2",
+    "kind": "font",
+    "license": "OFL-1.1",
+    "title": "Varela Round",
+    "source": "https://fonts.google.com/specimen/Varela+Round",
+    "download_url": "https://fonts.gstatic.com/s/varelaround/v21/w8gdH283Tvk__Lua32TysjIfqcuPP9g.woff2",
+    "downloaded": "2026-11-28"
+  },
+  {
+    "file": "fonts/Varela-Round-400-latin-1.woff2",
+    "kind": "font",
+    "license": "OFL-1.1",
+    "title": "Varela Round",
+    "source": "https://fonts.google.com/specimen/Varela+Round",
+    "download_url": "https://fonts.gstatic.com/s/varelaround/v21/w8gdH283Tvk__Lua32TysjIfp8uP.woff2",
+    "downloaded": "2026-11-28"
+  }
+]

@@ -1,0 +1,56 @@
+[
+  {
+    "file": "fonts/Heebo-300-hebrew.woff2",
+    "kind": "font",
+    "license": "OFL-1.1",
+    "title": "Heebo",
+    "source": "https://fonts.google.com/specimen/Heebo",
+    "download_url": "https://fonts.gstatic.com/s/heebo/v28/NGS6v5_NC0k9P9H0TbFzsQ.woff2",
+    "downloaded": "2026-11-28"
+  },
+  {
+    "file": "fonts/Heebo-300-latin-ext.woff2",
+    "kind": "font",
+    "license": "OFL-1.1",
+    "title": "Heebo",
+    "source": "https://fonts.google.com/specimen/Heebo",
+    "download_url": "https://fonts.gstatic.com/s/heebo/v28/NGS6v5_NC0k9P9H4TbFzsQ.woff2",
+    "downloaded": "2026-11-28"
+  },
+  {
+    "file": "fonts/Heebo-300-latin-1.woff2",
+    "kind": "font",
+    "license": "OFL-1.1",
+    "title": "Heebo",
+    "source": "https://fonts.google.com/specimen/Heebo",
+    "download_url": "https://fonts.gstatic.com/s/heebo/v28/NGS6v5_NC0k9P9H2TbE.woff2",
+    "downloaded": "2026-11-28"
+  },
+  {
+    "file": "fonts/Secular-One-400-hebrew.woff2",
+    "kind": "font",
+    "license": "OFL-1.1",
+    "title": "Secular One",
+    "source": "https://fonts.google.com/specimen/Secular+One",
+    "download_url": "https://fonts.gstatic.com/s/secularone/v14/8QINdiTajsj_87rMuMdKyqDgOOhLLA.woff2",
+    "downloaded": "2026-11-28"
+  },
+  {
+    "file": "fonts/Secular-One-400-latin-ext.woff2",
+    "kind": "font",
+    "license": "OFL-1.1",
+    "title": "Secular One",
+    "source": "https://fonts.google.com/specimen/Secular+One",
+    "download_url": "https://fonts.gstatic.com/s/secularone/v14/8QINdiTajsj_87rMuMdKyqDsOOhLLA.woff2",
+    "downloaded": "2026-11-28"
+  },
+  {
+    "file": "fonts/Secular-One-400-latin-1.woff2",
+    "kind": "font",
+    "license": "OFL-1.1",
+    "title": "Secular One",
+    "source": "https://fonts.google.com/specimen/Secular+One",
+    "download_url": "https://fonts.gstatic.com/s/secularone/v14/8QINdiTajsj_87rMuMdKyqDiOOg.woff2",
+    "downloaded": "2026-11-28"
+  }
+]
