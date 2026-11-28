@@ -101,11 +101,6 @@
   const E = S.event;
   if (E) {
     const fmt = d => d.replace(/[-:]/g, '').replace(/\.\d+/, '');
-    $$('[data-ics]').forEach(b => b.addEventListener('click', () => {
-      const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//GolanAI//Invite//HE', 'BEGIN:VEVENT', `UID:${Date.now()}@invite`, `DTSTART;TZID=Asia/Jerusalem:${fmt(E.start)}`, `DTEND;TZID=Asia/Jerusalem:${fmt(E.end)}`, `SUMMARY:${E.title}`, `LOCATION:${E.location}`, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
-      const url = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
-      const l = document.createElement('a'); l.href = url; l.download = 'invite.ics'; l.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
-    }));
     $$('[data-gcal]').forEach(b => { b.href = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(E.title)}&dates=${fmt(E.start)}/${fmt(E.end)}&ctz=Asia/Jerusalem&location=${encodeURIComponent(E.location)}`; });
     $$('[data-waze]').forEach(b => { b.href = E.lat != null && E.lng != null ? `https://waze.com/ul?ll=${E.lat},${E.lng}&navigate=yes` : `https://waze.com/ul?q=${encodeURIComponent(E.address)}&navigate=yes`;
       if (!b.getAttribute('aria-label')) b.setAttribute('aria-label', `ניווט ב-Waze אל ${E.location}`); });

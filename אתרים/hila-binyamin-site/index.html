@@ -331,8 +331,7 @@ footer .mono i{width:1px;height:46px;background:var(--g2)}
           <div class="big gold-text">10.06.2027</div>
           <p>יום חמישי · ה׳ בסיוון התשפ״ז</p>
           <div class="actions">
-            <a class="btn btn-ghost" id="gcal" target="_blank" rel="noopener">Google Calendar</a>
-            <button class="btn btn-ghost" id="ics">הוספה ליומן</button>
+            <a class="btn btn-ghost" id="gcal" target="_blank" rel="noopener">הוספה ליומן</a>
           </div>
         </div>
         <div class="card reveal">
@@ -510,12 +509,6 @@ document.querySelectorAll('.reveal').forEach((el,i) => { el.style.transitionDela
 const title = 'החתונה של הילה ובנימין', loc = 'אחוזת הדקלים, דרך הים 25, קיסריה';
 $('#gcal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(title) +
   '&dates=20270610T163000Z/20270610T230000Z&location=' + encodeURIComponent(loc) + '&details=' + encodeURIComponent('מחכים לראותכם!');
-$('#ics').onclick = () => {
-  const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Hila&Binyamin//HE','BEGIN:VEVENT','UID:hila-binyamin-20270610','DTSTAMP:20261127T000000Z',
-    'DTSTART:20270610T163000Z','DTEND:20270610T230000Z','SUMMARY:'+title,'LOCATION:'+loc,'DESCRIPTION:מחכים לראותכם!','END:VEVENT','END:VCALENDAR'].join('\r\n');
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([ics],{type:'text/calendar'})); a.download = 'hila-binyamin-wedding.ics'; a.click();
-};
 
 /* ---------- RSVP modal ---------- */
 const modal = $('#modal'), form = $('#rsvp-form'), success = $('#success');
