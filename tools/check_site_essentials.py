@@ -23,20 +23,27 @@ class Collect(HTMLParser):
         self.tags = []          # (tag, attrs dict)
         self.label_for = set()
         self.stack = []         # open tags, to know if an input sits inside a <label>
+        self.hidden = []        # parallel to stack: True if that tag hides its subtree
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
         a['_in_label'] = 'label' in self.stack
+        a['_in_svg'] = 'svg' in self.stack
+        a['_hidden'] = any(self.hidden)   # inside an aria-hidden / labelled-svg ancestor
         self.tags.append((tag, a))
         if tag == 'label' and a.get('for'):
             self.label_for.add(a['for'])
         if tag not in ('input', 'img', 'br', 'meta', 'link', 'source', 'hr'):
             self.stack.append(tag)
+            self.hidden.append(a.get('aria-hidden') == 'true' or
+                               (tag == 'svg' and bool(a.get('aria-label') or a.get('aria-labelledby'))))
 
     def handle_endtag(self, tag):
         if tag in self.stack:
-            while self.stack and self.stack.pop() != tag:
-                pass
+            while self.stack:
+                self.hidden.pop()
+                if self.stack.pop() == tag:
+                    break
 
 
 def md5(p):
@@ -120,8 +127,12 @@ def check(site: Path):
         if t in ('input', 'textarea', 'select') and a.get('type') not in ('hidden', 'submit', 'button'):
             if not (a.get('id') in c.label_for or a.get('aria-label') or a.get('aria-labelledby') or a['_in_label']):
                 probs.append(f'<{t} name="{a.get("name") or a.get("id")}"> has no label')
-        if t == 'img' and a.get('alt') is None:
-            probs.append(f'<img src="{a.get("src")}"> needs alt ("" if decorative)')
+        if t == 'img' and not (a.get('alt') or '').strip():
+            probs.append(f'<img src="{a.get("src")}"> needs a Hebrew alt="…" describing the image')
+        if (t == 'svg' and not a['_in_svg'] and a.get('width') != '0'   # width=0 = <defs> holder, not an image
+                and not (a.get('role') == 'img' and (a.get('aria-label') or '').strip())):
+            probs.append(f'<svg id="{a.get("id") or a.get("class") or a.get("viewbox")}"> needs '
+                         'role="img" aria-label="…" (Hebrew description of the image)')
         if t == 'video' and not (a.get('aria-label') or a.get('title')):
             probs.append('<video> needs aria-label')
         if t in ('audio', 'video') and 'autoplay' in a and 'muted' not in a:

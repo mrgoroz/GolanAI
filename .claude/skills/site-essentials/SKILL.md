@@ -92,7 +92,9 @@ window.SITE = { whatsapp: '972501234567',            // hosts' number: digits on
 ## Accessibility checklist (beyond the kit)
 - `<html lang="he" dir="rtl">`, a single `<main>`, a logical order of h1→h2→h3.
 - Every input has a `<label for>` (or `aria-label`). Group radios in a `fieldset` with a `legend`.
-- Icon-only buttons get an `aria-label`. Decorative SVGs get `aria-hidden="true"`. Images get `alt` (`alt=""` if decorative).
+- Icon-only buttons get an `aria-label`. **Every image needs a Hebrew text alternative (legal requirement):**
+  `<img alt="…">` and `<svg role="img" aria-label="…" focusable="false">` (e.g. `aria-label="חנוכייה עם נרות דולקים"`).
+  The only exception is a 0×0 `<svg width="0" height="0">` that only holds `<defs>`. Images built in JS get the same attributes.
 - `<video>` gets an `aria-label`. Never autoplay sound. The music starts only on a click.
 - Text contrast is at least 4.5:1 (3:1 for large text). Don't use `--muted` for small text on a light background without checking.
 - Tap targets are at least 44×44px. Don't remove `outline` without a replacement.
